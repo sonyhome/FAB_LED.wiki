@@ -39,14 +39,19 @@ They are protocol classes, i.e. they define how you send the pixels to the LED s
 To send pixels, a programmer:
 
 * declares a LED protocol variable associated to a port via a template declaration
+
 `ws2812b<D,6> myLeds; // WS2812B LEDs on port D6`
 * declares a pixel array using one of the predefined types (rgb, grb, rgbw, etc.) or a native type uint8_t, uint32_t, etc.
+
 `grb myPixels[32] = {}; // Declare an array of 32 pixels`
 or
+
 `uint8_t myPixels[32*3] = {} // Declare a raw array of 32 pixels`
 * updates the pixels in the array to any desired pattern
+
 `myPixels[i].r = i; myPixels[i].r = 255-i; myPixels[i].b = 0;`
 * writes the pixels out to the LED strip
+
 `myLeds.sendPixels(32, myPixels);`
 
 That's it.
