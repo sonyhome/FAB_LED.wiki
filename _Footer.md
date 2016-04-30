@@ -1,1 +1,1 @@
-:bowtie::smiling_imp::smiley_cat::neckbeard::stuck_out_tongue_closed_eyes::grimacing::triumph::pouting_cat::cat2::hamster::squirrel::battery::bulb::8ball::ski::eyeglasses::cake::fire_engine::fr::us::no_mobile_phones::trident::registered::taurus::signal_strength: /play nyan
+:bowtie::smiling_imp::smiley_cat::neckbeard::stuck_out_tongue_closed_eyes::grimacing::triumph::pouting_cat::cat2::hamster::squirrel::battery::bulb::8ball::ski::eyeglasses::cake::fire_engine::fr::us::no_mobile_phones::trident::registered::taurus::signal_strength::link::airplane:
