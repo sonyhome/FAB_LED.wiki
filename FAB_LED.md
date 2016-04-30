@@ -1,10 +1,15 @@
-# FAB_LED: Fast Arduino Bitbanging LED library
+# FAB_LED
+# Fast Arduino Bitbanging LED library
 
 The goal of FAB_LED is to provide a library to control all types of addressable LEDs, on both ARM and AVR Arduino platforms, and possibly other ARM based systems such as Raspberry Pi, and maybe others.
 
 The library will try to use zero or very little inline assembly to maximize readability and portability, relying on GC compiler optimizations and the use of proper C++ constructs that will help the compiler do its job of compiling efficient code.
 
+![](https://github.com/sonyhome/FAB_LED/blob/master/Documentation/Readme/Demo/LEDStrip.jpg)
+
 ## Status
+
+Apr 30, 2016
 
 ### Implemented
 * AVR CPUs
@@ -38,20 +43,15 @@ They are protocol classes, i.e. they define how you send the pixels to the LED s
 
 To send pixels, a programmer:
 
-* declares a LED protocol variable associated to a port via a template declaration
-
+* declares a LED protocol variable associated to a port via a template declaration  
 `ws2812b<D,6> myLeds; // WS2812B LEDs on port D6`
-* declares a pixel array using one of the predefined types (rgb, grb, rgbw, etc.) or a native type uint8_t, uint32_t, etc.
-
-`grb myPixels[32] = {}; // Declare an array of 32 pixels`
-or
-
+* declares a pixel array using one of the predefined types (rgb, grb, rgbw, etc.) or a native type uint8_t, uint32_t, etc.  
+`grb myPixels[32] = {}; // Declare an array of 32 pixels`  
+or  
 `uint8_t myPixels[32*3] = {} // Declare a raw array of 32 pixels`
-* updates the pixels in the array to any desired pattern
-
+* updates the pixels in the array to any desired pattern  
 `myPixels[i].r = i; myPixels[i].r = 255-i; myPixels[i].b = 0;`
-* writes the pixels out to the LED strip
-
+* writes the pixels out to the LED strip  
 `myLeds.sendPixels(32, myPixels);`
 
 That's it.
