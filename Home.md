@@ -14,20 +14,21 @@ The goals of FAB_LED are
 Apr 30, 2016
 
 ### Implemented
-* AVR CPUs
-* ws2812b ws28** apa-104 apa-106 and sk6812** LED protocols
-  * 3 and 4 byte protocols RGB and RGBW,
-  * all color orderings RGB, GRB, BGR.
-* parallel update of two LED strips for faster displays, either by splitting the array in 2 blocks or interleaving the pixels.
+[x] AVR CPUs
+[x] ws2812b ws28** apa-104 apa-106 and sk6812** LED protocols
+  [x] 3 and 4 byte protocols RGB and RGBW,
+  [x] all color orderings RGB, GRB, BGR.
+[x] parallel update of LED strips on two ports for faster displays, either by splitting the array in 2 blocks or interleaving the pixels.
 
 ### Pending
-* 2D array support
-  * Logical to physical remapping support
-  * Sprite support
-* APA-102 / SPI LED protocol
-  * support for 4B with brightness control or 3B for default max brightness
-* ARM0
-  * Port access somewhat solved
-  * delay loop not implemented
-* PWM and UART bitbanging
-* Interrupt handler & DMA based transfers
+[ ] 2D array support
+  [ ] Logical to physical remapping support
+  [ ] Sprite support
+[ ] APA-102 / SPI LED protocol
+  [ ] support for 4B with brightness control or 3B for default max brightness
+[ ] ARM0
+  [x] Port access somewhat solved
+  [ ] delay loop not implemented
+[ ] PWM and UART bitbanging
+[ ] Interrupt handler & DMA based transfers
+[ ] parallel update of LED strips on two ports for faster displays, either by splitting the array in 2 blocks or interleaving the pixels.
