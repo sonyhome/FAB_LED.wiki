@@ -18,7 +18,7 @@ May 05, 2016
 [x] ws2812b ws28** apa-104 apa-106 and sk6812** LED protocols  
   [x] 3 and 4 byte protocols RGB and RGBW,  
   [x] all color orderings RGB, GRB, BGR.  
-[x] parallel update of LED strips for faster displays
+[x] parallel update of LED strips for faster displays  
   [x] two ports, either by splitting the array in 2 blocks or interleaving the pixels.  
   [x] one to eight ports on AVR (same port letter), works up to 6 ports on Uno. 
 
