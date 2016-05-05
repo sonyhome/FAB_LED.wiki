@@ -25,8 +25,8 @@ May 05, 2016
 ### Pending
 - [ ] pixel mapping  
 - [ ] 2D array support  
---  [ ] Logical to physical remapping support  
---  [ ] Sprite support  
+    - [ ] Logical to physical remapping support  
+    - [ ] Sprite support  
 - [ ] APA-102 / SPI LED protocol  
 --  [ ] support for 4B with brightness control or 3B for default max brightness  
 - [ ] ARM0  
