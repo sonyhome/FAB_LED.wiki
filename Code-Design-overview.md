@@ -26,7 +26,7 @@ or
 
 That's it.
 
-### Advantages
+## Advantages
 
 Now this paradigm is powerful than embedding the pixel buffer in the class:
 * It allows you to define very compact arrays with compact types
