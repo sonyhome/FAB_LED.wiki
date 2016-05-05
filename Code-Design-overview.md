@@ -28,7 +28,7 @@ That's it.
 
 ## Advantages
 
-Now this paradigm is powerful than embedding the pixel buffer in the class:
+Now this paradigm is more powerful than embedding the pixel buffer in the class:
 * It allows you to define very compact arrays with compact types
 * use palettes for effects
 * send multiple arrays in a row to the same LED strip (you must disable/restore interrupts),
