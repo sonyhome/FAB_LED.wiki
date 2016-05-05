@@ -71,3 +71,14 @@ All you need to do is specialize the template for your needs:
  For example the EIGHT_PORT_BITBANG uses the port ID (letter) and uses two port bit offsets to specify a range of pins used.
 
 Once you declare your class, create a variable with it, and use it.
+
+Be careful, C++ requires you pass the same fields twice. They must match!
+
+```
+class custom :: public avrBitbangLedStrip<a,b,c,d...>
+{
+    ...
+    custom() : avrBitbangLedStrip<a,b,c,d...>
+    ...
+}
+```
