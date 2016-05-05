@@ -9,7 +9,9 @@
 Unlike many other LED libraries, the classes are not pixel classes. They do not store any data.
 They are protocol classes, i.e. they define how you send the pixels to the LED strips.
 
-To send pixels, a programmer:
+## Basic library usage
+
+To send pixels, a programmer...
 
 * declares a LED protocol variable associated to a port via a template declaration  
 `ws2812b<D,6> myLeds; // WS2812B LEDs on port D6`
@@ -24,6 +26,8 @@ or
 
 That's it.
 
+### Advantages
+
 Now this paradigm is powerful than embedding the pixel buffer in the class:
 * It allows you to define very compact arrays with compact types
 * use palettes for effects
@@ -31,6 +35,39 @@ Now this paradigm is powerful than embedding the pixel buffer in the class:
 * define multiple protocols on the same port to push an array on a port where multiple LED strips with different protocols have been soldered together, 
 * push the same array on multiple strips on different ports which can have the same or a different protocol, as pixels are converted to display correctly.
 
+## Advanced configuration
 
+In general a basic LED protocol will be available you can instantiate, for example ws2812b or sk6812.
 
+However you may have a special use case where you want to configure yourself the hardware parameters of the LED strip.
+If you look at example F, you will notice a custom type is declared:
 
+```
+template<avrLedStripPort dataPortId, uint8_t dataPortBit>
+class custom : public avrBitbangLedStrip<
+  6, // 1 high, CPU cycles
+  2, // 1 low
+  2, // 0 high
+  2, // 0 low
+  50, // refresh msec
+  dataPortId, // data port
+  dataPortBit,
+  A,
+  0,
+  GRB, // byte order for each pixel
+  ONE_PORT_BITBANG> // protocol
+{
+  public:
+  custom() : avrBitbangLedStrip<6,2,2,2,50,dataPortId,dataPortBit,A,0,GRB,ONE_PORT_BITBANG>() {};
+  ~custom() {};
+};
+```
+All you need to do is specialize the template for your needs:
+- Set the 4 bitbanging durations (you can use CYCLES(ns) macro to compute cycles from nanoseconds from a spec sheet)
+- set the refresh aka time to cause a led strip reset 
+- the port ID (letter) and bit offset (0 to 7) for the data, and if you use SPI, the clock.
+- the pixel color order
+- the method to push the pixels. Different methods will use differently the other parameters.
+ For example the EIGHT_PORT_BITBANG uses the port ID (letter) and uses two port bit offsets to specify a range of pins used.
+
+Once you declare your class, create a variable with it, and use it.
